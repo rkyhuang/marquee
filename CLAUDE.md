@@ -35,14 +35,15 @@ homepage URL (for email links). Find CinemaClock URLs at https://www.cinemaclock
 - Export ZIP age (`watchlist_checker.py`): shown in the digest footer, parsed from the date in the file name (mtime only as a fallback, since it's the copy time). A notice, never an error or non-zero exit, appears past `STALE_ZIP_NOTICE_DAYS` (35) or when no ZIP exists. A stale ZIP used as the watchlist fallback is still an error at 14 days.
 
 ## Email & Scheduling
-- Watchlist digest: `watchlist_checker.py` runs on a Linux VPS, from cron via
-  `run_watchlist_checker.sh` (logs to `logs/watchlist.log`, pings healthchecks.io); setup in
-  `docs/vps-setup.md`. The cron day step matches `watchlist.schedule_interval_days` and stays
-  at or below `watchlist.lookahead_days` so runs leave no gaps. Server timezone must match the
-  user's local time (the script uses `date.today()`)
-- `watchlist_checker.py --schedule` is the Windows alternative: it registers a Task Scheduler
-  job (`/sc daily /mo N`) at `watchlist.schedule_time`. Don't enable both, or digests are
-  sent twice
+- Watchlist digest: `watchlist_checker.py`, scheduled one of two ways. Use only one, or
+  digests are sent twice:
+  - Linux: cron via `run_watchlist_checker.sh` (logs to `logs/watchlist.log`, pings
+    healthchecks.io); setup in `docs/vps-setup.md`. The server timezone must match the user's
+    local time, because the script uses `date.today()`
+  - Windows: `watchlist_checker.py --schedule` registers a Task Scheduler job
+    (`/sc daily /mo N`) at `watchlist.schedule_time`
+- Run the digest every `watchlist.schedule_interval_days`, at or below
+  `watchlist.lookahead_days`, so the calendar is covered without gaps
 - Monthly recommendations: `recommendations.py` — day(s)/time from `config.yaml` (`recommendations.schedule_*`), via Windows Task Scheduler
 - Secrets in `.env`: `GMAIL_APP_PASSWORD`, `ANTHROPIC_API_KEY` (see `.env.example`)
 - Email addresses and all other settings in `config.yaml`
