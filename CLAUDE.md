@@ -12,9 +12,6 @@ watchlist matches, covering the next few days (`watchlist.lookahead_days`). A se
 User-specific settings (theatres, taste profile, email, location, thresholds) live in
 `config.yaml`.
 
-## Workflow note
-Discuss changes in chat before implementing; Claude Code handles execution only.
-
 ## Profile & taste
 The user's Letterboxd handle, location, theatre habits, taste profile, and five-star
 films are all defined in `config.yaml` under `letterboxd`, `location`, `theatres`, and
@@ -38,12 +35,15 @@ homepage URL (for email links). Find CinemaClock URLs at https://www.cinemaclock
 - Export ZIP age (`watchlist_checker.py`): shown in the digest footer, parsed from the date in the file name (mtime only as a fallback, since it's the copy time). A notice, never an error or non-zero exit, appears past `STALE_ZIP_NOTICE_DAYS` (35) or when no ZIP exists. A stale ZIP used as the watchlist fallback is still an error at 14 days.
 
 ## Email & Scheduling
-- Watchlist digest: `watchlist_checker.py` — runs every `watchlist.schedule_interval_days`
-  at `watchlist.schedule_time` (Windows Task Scheduler, `/sc daily /mo N`). Kept in step
-  with `watchlist.lookahead_days` so runs cover the calendar without gaps or overlap.
-- On the Linux VPS the digest runs from cron via `run_watchlist_checker.sh` (logs to
-  `logs/watchlist.log`, pings healthchecks.io); setup in `docs/vps-setup.md`. Server
-  timezone must match the user's local time (the script uses `date.today()`)
+- Watchlist digest: `watchlist_checker.py`, scheduled one of two ways. Use only one, or
+  digests are sent twice:
+  - Linux: cron via `run_watchlist_checker.sh` (logs to `logs/watchlist.log`, pings
+    healthchecks.io); setup in `docs/vps-setup.md`. The server timezone must match the user's
+    local time, because the script uses `date.today()`
+  - Windows: `watchlist_checker.py --schedule` registers a Task Scheduler job
+    (`/sc daily /mo N`) at `watchlist.schedule_time`
+- Run the digest every `watchlist.schedule_interval_days`, at or below
+  `watchlist.lookahead_days`, so the calendar is covered without gaps
 - Monthly recommendations: `recommendations.py` — day(s)/time from `config.yaml` (`recommendations.schedule_*`), via Windows Task Scheduler
 - Secrets in `.env`: `GMAIL_APP_PASSWORD`, `ANTHROPIC_API_KEY` (see `.env.example`)
 - Email addresses and all other settings in `config.yaml`
