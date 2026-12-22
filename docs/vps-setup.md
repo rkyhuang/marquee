@@ -14,7 +14,7 @@ missed run alerts you.
 sudo adduser --disabled-password --gecos "" marquee
 sudo apt install -y python3-venv git
 sudo -iu marquee
-git clone https://github.com/rrickyhuang/marquee.git && cd marquee
+git clone https://github.com/rkyhuang/marquee.git && cd marquee
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 

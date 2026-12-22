@@ -138,7 +138,7 @@ or missed run alerts you. See [docs/vps-setup.md](docs/vps-setup.md) for the ful
 ## Contributing
 
 Issues and pull requests are welcome. Known improvements and good first tasks are
-tracked in the [issue tracker](https://github.com/rrickyhuang/letterboxd-watchlist/issues)
+tracked in the [issue tracker](https://github.com/rkyhuang/marquee/issues)
 — several are self-contained (unused imports, docstring fixes, added test coverage).
 
 ## License
